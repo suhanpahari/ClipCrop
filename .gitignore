@@ -1,10 +1,47 @@
-claude.mD
+# Internal / dev
+claude.MD
 research.txt
+.claude/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Environments
+.env
+.venv
+env/
+venv/
+
+# Data / index artifacts
 data/
 results/
 logs/
-__pycache__/
+*.faiss
+*.db
+index_info.yaml
+
+# Video / image assets (too large for git)
+demo/long_video.mp4
+demo/query_clip.mp4
+demo/query_image.jpg
+demo/index/
 *.mp4
 *.avi
 *.mov
 *.mkv
+*.jpg
+*.jpeg
+*.png
+*.gif
+
+# OS
+.DS_Store
+Thumbs.db

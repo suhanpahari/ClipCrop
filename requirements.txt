@@ -1,0 +1,24 @@
+# Core
+torch>=2.4
+torchvision>=0.19
+transformers>=4.50
+accelerate>=0.27
+huggingface-hub>=0.20
+
+# Search
+faiss-gpu>=1.7        # use faiss-cpu if no GPU
+
+# Vision / video
+opencv-python>=4.8
+Pillow>=10.0
+av>=12.0              # PyAV — for video encoding
+
+# Numerics
+numpy>=1.24
+scipy>=1.11
+
+# Config
+pyyaml>=6.0
+
+# Optional — object matching
+# segment-anything-2   # pip install git+https://github.com/facebookresearch/segment-anything-2
