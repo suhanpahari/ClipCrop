@@ -1,0 +1,46 @@
+segmentation:
+  method: "kts+scene"       # "fixed", "scene", "kts", "kts+scene"
+  kts_n_segments: null       # null = auto via elbow heuristic
+  scene_threshold: 27.0      # PySceneDetect content-detector threshold
+  min_clip_duration: 2.0
+  max_clip_duration: 60.0
+  fps_for_features: 1.0      # FPS used for KTS feature extraction
+
+encoding:
+  vjepa_model: "facebook/vjepa2-vitl-fpc64-256"
+  clip_model: "openai/clip-vit-large-patch14"
+  dino_model: "facebook/dinov2-large"
+  internvideo_model: null    # null = skip (large, optional)
+  device: "cuda"
+  batch_size: 8
+  num_frames_per_clip: 8
+  use_vjepa: true
+  use_clip: true
+  use_dino: true
+
+indexing:
+  fusion: "concat_normalize"  # or "weighted_sum"
+  index_type: "hnsw"          # "flat" for <10k clips
+  hnsw_m: 32
+  hnsw_ef_construction: 200
+
+retrieval:
+  top_k_ann: 50
+  top_k_final: 5
+
+reranking:
+  weights:
+    semantic: 0.40
+    object: 0.25
+    motion: 0.15
+    temporal_coherence: 0.10
+    jepa_predictive: 0.10
+  use_sam2: false            # requires SAM2 install
+  use_motion: false          # requires optical flow
+  temporal_gap_threshold: 5.0
+
+localization:
+  method: "bidirectional"    # "bidirectional" or "none"
+  similarity_threshold: 0.60
+  step_size: 0.5             # seconds per expansion step
+  max_expansion: 30.0        # max seconds to expand in each direction

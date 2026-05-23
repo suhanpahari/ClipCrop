@@ -1,0 +1,10 @@
+claude.mD
+research.txt
+data/
+results/
+logs/
+__pycache__/
+*.mp4
+*.avi
+*.mov
+*.mkv
